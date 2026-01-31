@@ -1,0 +1,44 @@
+* { box-sizing: border-box; font-family: system-ui, Arial, sans-serif; }
+body { margin: 0; background: #f5f6f8; display: grid; place-items: center; min-height: 100vh; padding: 18px; }
+.card { width: min(520px, 100%); background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+h1 { margin: 0 0 4px; }
+.sub { margin: 0 0 14px; color: #666; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+label { display: grid; gap: 6px; font-size: 14px; color: #333; }
+input { padding: 10px 12px; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; }
+
+.task { margin-bottom: 14px; }
+.timer { text-align: center; padding: 14px 0; }
+.badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #eee; font-weight: 600; font-size: 12px; letter-spacing: .5px; }
+.time { font-size: 64px; font-weight: 800; margin-top: 8px; }
+
+/* Dynamic badge colors */
+.badge.work { background: linear-gradient(90deg,#3b82f6,#2563eb); color: #fff; }
+.badge.break { background: linear-gradient(90deg,#10b981,#059669); color: #fff; }
+
+/* Progress bar */
+.progress { height: 10px; background: #eef2ff; border-radius: 999px; margin: 12px auto 0; width: min(340px,90%); overflow: hidden; }
+.progressFill { height: 100%; width: 0%; background: linear-gradient(90deg,#60a5fa,#3b82f6); transition: width 0.2s linear; }
+
+.buttons, .finish { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0; }
+.finish { grid-template-columns: 1fr 1fr; }
+button { padding: 12px 12px; border: 0; border-radius: 14px; cursor: pointer; background: #111; color: #fff; font-size: 16px; transition: transform .08s ease, box-shadow .08s ease; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.good { background: #0b7; }
+button.bad { background: #e33; }
+button.link { background: transparent; color: #111; text-decoration: underline; padding: 6px; }
+
+button:focus { outline: 3px solid rgba(59,130,246,.18); transform: translateY(-1px); }
+
+/* Responsive adjustments */
+@media (max-width:420px){ .time { font-size: 44px; } .card{ padding:14px } }
+
+.statsGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
+.statsGrid > div { background: #f6f7f9; border-radius: 14px; padding: 10px; text-align: center; }
+.statsGrid span { display: block; font-size: 28px; font-weight: 800; }
+.statsGrid small { color: #666; }
+
+.history ul { padding-left: 18px; margin: 8px 0 0; }
+.history li { margin: 6px 0; color: #333; }
+hr { border: 0; border-top: 1px solid #eee; margin: 14px 0; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudyTimer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>StudyTimer</h1>
+    <p class="sub">Pomodoro simple para estudiar</p>
+
+    <section class="row">
+      <label for="workMin">
+        Trabajo (min)
+        <input id="workMin" name="workMin" type="number" min="1" max="120" value="25" aria-label="Minutos de trabajo">
+      </label>
+      <label for="breakMin">
+        Descanso (min)
+        <input id="breakMin" name="breakMin" type="number" min="1" max="60" value="5" aria-label="Minutos de descanso">
+      </label>
+    </section>
+
+    <section class="task">
+      <label for="taskInput">Objetivo de este bloque</label>
+      <input id="taskInput" type="text" placeholder="Ej: ejercicios 1–5 de mates">
+    </section>
+
+    <section class="timer">
+      <div class="badge" id="modeBadge">TRABAJO</div>
+      <div class="time" id="time" aria-live="polite">25:00</div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progressFill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="buttons">
+      <button id="startBtn">Iniciar</button>
+      <button id="pauseBtn" disabled>Pausar</button>
+      <button id="resetBtn">Reiniciar</button>
+    </section>
+
+    <section class="finish">
+      <button class="good" id="doneBtn" disabled>✅ Hecho</button>
+      <button class="bad" id="failBtn" disabled>❌ No hecho</button>
+    </section>
+
+    <hr>
+
+    <section class="stats">
+      <h2>Hoy</h2>
+      <div class="statsGrid">
+        <div><span id="todayPomos">0</span><small>Pomodoros</small></div>
+        <div><span id="todayMinutes">0</span><small>Minutos</small></div>
+        <div><span id="todayDone">0</span><small>Hechos</small></div>
+      </div>
+      <button class="link" id="clearHistoryBtn">Borrar historial</button>
+    </section>
+
+    <section class="history">
+      <h2>Historial (últimos 10)</h2>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
